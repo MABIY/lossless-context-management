@@ -1,0 +1,9 @@
+{
+  "largePayloadThreshold" : 99999,
+  "lastKeep" : 2,
+  "maxToken" : 4096,
+  "minConsecutiveToolMessages" : 3,
+  "msgThreshold" : 8,
+  "strategyName" : "TOOL_INVOCATION_COMPRESS",
+  "tokenRatio" : 0.2
+}

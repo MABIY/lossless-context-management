@@ -27,3 +27,7 @@ out/
 
 ### VS Code ###
 .vscode/
+
+### Secrets ###
+.env
+application-local.yml

@@ -1,0 +1,6 @@
+{
+  "id" : "f8136404-c389-4646-ade4-d9e39422876a",
+  "name" : "Assistant",
+  "description" : "Agent(f8136404-c389-4646-ade4-d9e39422876a) Assistant",
+  "systemPrompt" : "You are a helpful assistant. Be concise."
+}

@@ -1,0 +1,550 @@
+{
+  "offloadContext" : {
+    "dcb5f34c-7adf-411f-8a05-dd5883f8827a" : [ {
+      "id" : "dd7b9bfe-3f4f-46a0-aef6-1e4aaed3abdb",
+      "name" : "assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "text",
+        "text" : "Received your 11th test message. How can I help?<!-- CONTEXT_OFFLOAD: uuid=f6d2abe9-42e8-4bf7-be9e-27f74ebdc072 -->"
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 768,
+          "outputTokens" : 13,
+          "time" : 1.026,
+          "totalTokens" : 781
+        },
+        "_compress_meta" : {
+          "offloaduuid" : "f6d2abe9-42e8-4bf7-be9e-27f74ebdc072",
+          "compressed_current_round" : true
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:30.829"
+    }, {
+      "id" : "chatcmpl-DX6710dAcZlV7x7MI3sguzBtRuVLY",
+      "name" : "Assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "tool_use",
+        "id" : "call_TzLcCXDOqL6zBQI81LY6FpjA",
+        "name" : "context_reload",
+        "input" : {
+          "working_context_offload_uuid" : "a1feee38-5460-45bb-8a77-90f6f629c2d9"
+        },
+        "content" : "{\"working_context_offload_uuid\":\"a1feee38-5460-45bb-8a77-90f6f629c2d9\"}",
+        "metadata" : { }
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 631,
+          "outputTokens" : 42,
+          "time" : 1.325,
+          "totalTokens" : 673
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:32.156"
+    }, {
+      "id" : "f10bfcbe-6c82-4f1b-a846-dc24b1157231",
+      "name" : "Assistant",
+      "role" : "TOOL",
+      "content" : [ {
+        "type" : "tool_result",
+        "id" : "call_TzLcCXDOqL6zBQI81LY6FpjA",
+        "name" : "context_reload",
+        "output" : [ {
+          "type" : "text",
+          "text" : "[{\"id\":\"chatcmpl-DX65kqSIVa4LuQLkY7XcKBZxgtqvu\",\"name\":\"Assistant\",\"role\":\"ASSISTANT\",\"content\":[{\"type\":\"text\",\"text\":\"收到，这是你的第11条测试消息。有什么我可以帮你的吗？\"}],\"metadata\":{\"_chat_usage\":{\"inputTokens\":529,\"outputTokens\":17,\"time\":0.704,\"totalTokens\":546}},\"timestamp\":\"2026-04-21 22:10:12.589\"}]"
+        } ],
+        "metadata" : { }
+      } ],
+      "metadata" : { },
+      "timestamp" : "2026-04-21 22:11:32.159"
+    } ],
+    "d73a3a81-004d-49fd-aba0-27d6b8019b7e" : [ {
+      "id" : "e68b72e7-f473-4f94-ac66-9faa10e75145",
+      "name" : "assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "text",
+        "text" : "这是你的第11条测试消息。有何需要帮助？<!-- CONTEXT_OFFLOAD: uuid=7f18fc19-6efe-49fb-a3c1-067a495d3411 -->"
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 766,
+          "outputTokens" : 12,
+          "time" : 1.534,
+          "totalTokens" : 778
+        },
+        "_compress_meta" : {
+          "offloaduuid" : "7f18fc19-6efe-49fb-a3c1-067a495d3411",
+          "compressed_current_round" : true
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:37.071"
+    }, {
+      "id" : "chatcmpl-DX677eNT75LgOU6SitomurplEsTRP",
+      "name" : "Assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "tool_use",
+        "id" : "call_6MuujzhODj9DGgiylmebYB52",
+        "name" : "context_reload",
+        "input" : {
+          "working_context_offload_uuid" : "a1feee38-5460-45bb-8a77-90f6f629c2d9"
+        },
+        "content" : "{\"working_context_offload_uuid\":\"a1feee38-5460-45bb-8a77-90f6f629c2d9\"}",
+        "metadata" : { }
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 629,
+          "outputTokens" : 42,
+          "time" : 1.324,
+          "totalTokens" : 671
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:38.397"
+    }, {
+      "id" : "9cc84f13-41e6-4e65-ace3-3f046e0333eb",
+      "name" : "Assistant",
+      "role" : "TOOL",
+      "content" : [ {
+        "type" : "tool_result",
+        "id" : "call_6MuujzhODj9DGgiylmebYB52",
+        "name" : "context_reload",
+        "output" : [ {
+          "type" : "text",
+          "text" : "[{\"id\":\"chatcmpl-DX65kqSIVa4LuQLkY7XcKBZxgtqvu\",\"name\":\"Assistant\",\"role\":\"ASSISTANT\",\"content\":[{\"type\":\"text\",\"text\":\"收到，这是你的第11条测试消息。有什么我可以帮你的吗？\"}],\"metadata\":{\"_chat_usage\":{\"inputTokens\":529,\"outputTokens\":17,\"time\":0.704,\"totalTokens\":546}},\"timestamp\":\"2026-04-21 22:10:12.589\"}]"
+        } ],
+        "metadata" : { }
+      } ],
+      "metadata" : { },
+      "timestamp" : "2026-04-21 22:11:38.398"
+    } ],
+    "62db4661-bee0-4b22-b9f5-e80f8b414c0b" : [ {
+      "id" : "7f865ca2-e06a-4ca8-9bfc-2805197bd190",
+      "name" : "assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "text",
+        "text" : "I called the context_reload tool with working_context_offload_uuid=a1feee38-5460-45bb-8a77-90f6f629c2d9; it returned: [\"Received, this is your 11th test message. Is there anything I can help you with?\"].<!-- CONTEXT_OFFLOAD: uuid=2cd93e2d-8d38-4f1d-9401-8a5f55dc63ac -->"
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 1235,
+          "outputTokens" : 63,
+          "time" : 1.517,
+          "totalTokens" : 1298
+        },
+        "_compress_meta" : {
+          "offloaduuid" : "2cd93e2d-8d38-4f1d-9401-8a5f55dc63ac",
+          "compressed_current_round" : true
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:45.358"
+    }, {
+      "id" : "chatcmpl-DX67FUuYL7SNmySlRxCGpmIRuJdfR",
+      "name" : "Assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "tool_use",
+        "id" : "call_AuzBavukvM7c3C7816HlL2Yq",
+        "name" : "context_reload",
+        "input" : {
+          "working_context_offload_uuid" : "2cd93e2d-8d38-4f1d-9401-8a5f55dc63ac"
+        },
+        "content" : "{\"working_context_offload_uuid\":\"2cd93e2d-8d38-4f1d-9401-8a5f55dc63ac\"}",
+        "metadata" : { }
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 685,
+          "outputTokens" : 44,
+          "time" : 1.13,
+          "totalTokens" : 729
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:46.490"
+    }, {
+      "id" : "b933847f-6538-47f9-811c-69c06be0fe1d",
+      "name" : "Assistant",
+      "role" : "TOOL",
+      "content" : [ {
+        "type" : "tool_result",
+        "id" : "call_AuzBavukvM7c3C7816HlL2Yq",
+        "name" : "context_reload",
+        "output" : [ {
+          "type" : "text",
+          "text" : "[{\"id\":\"3af8135f-5283-49a4-add7-88a5465f9f5a\",\"name\":\"assistant\",\"role\":\"ASSISTANT\",\"content\":[{\"type\":\"text\",\"text\":\"这是你的第11条测试消息。需要帮助吗？<!-- CONTEXT_OFFLOAD: uuid=412603f2-0278-41dc-9ca0-e0816ea1f0ac -->\"}],\"metadata\":{\"_chat_usage\":{\"inputTokens\":763,\"outputTokens\":12,\"time\":1.115,\"totalTokens\":775},\"_compress_meta\":{\"offloaduuid\":\"412603f2-0278-41dc-9ca0-e0816ea1f0ac\",\"compressed_current_round\":true}},\"timestamp\":\"2026-04-21 22:11:42.594\"},{\"id\":\"chatcmpl-DX67Cid6GGkmn0JfSGV5mlX7u0sCW\",\"name\":\"Assistant\",\"role\":\"ASSISTANT\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_qTn5IoRS3EoX4v5KIVbLAadI\",\"name\":\"context_reload\",\"input\":{\"working_context_offload_uuid\":\"412603f2-0278-41dc-9ca0-e0816ea1f0ac\"},\"content\":\"{\\\"working_context_offload_uuid\\\":\\\"412603f2-0278-41dc-9ca0-e0816ea1f0ac\\\"}\",\"metadata\":{}}],\"metadata\":{\"_chat_usage\":{\"inputTokens\":629,\"outputTokens\":39,\"time\":1.236,\"totalTokens\":668}},\"timestamp\":\"2026-04-21 22:11:43.831\"},{\"id\":\"185ac17e-94ed-420a-a962-5623496870d0\",\"name\":\"Assistant\",\"role\":\"TOOL\",\"content\":[{\"type\":\"tool_result\",\"id\":\"call_qTn5IoRS3EoX4v5KIVbLAadI\",\"name\":\"context_reload\",\"output\":[{\"type\":\"text\",\"text\":\"[{\\\"id\\\":\\\"713a27cf-29b3-4602-8147-aaf0b7c8274d\\\",\\\"name\\\":\\\"assistant\\\",\\\"role\\\":\\\"ASSISTANT\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"这是您的第11条消息。有需要帮助的吗？<!-- CONTEXT_OFFLOAD: uuid=d73a3a81-004d-49fd-aba0-27d6b8019b7e -->\\\"}],\\\"metadata\\\":{\\\"_chat_usage\\\":{\\\"inputTokens\\\":762,\\\"outputTokens\\\":11,\\\"time\\\":0.717,\\\"totalTokens\\\":773},\\\"_compress_meta\\\":{\\\"offloaduuid\\\":\\\"d73a3a81-004d-49fd-aba0-27d6b8019b7e\\\",\\\"compressed_current_round\\\":true}},\\\"timestamp\\\":\\\"2026-04-21 22:11:39.117\\\"},{\\\"id\\\":\\\"chatcmpl-DX67AS9SNcxvoNgQfwWW9GSeyE2XE\\\",\\\"name\\\":\\\"Assistant\\\",\\\"role\\\":\\\"ASSISTANT\\\",\\\"content\\\":[{\\\"type\\\":\\\"tool_use\\\",\\\"id\\\":\\\"call_h6sPYwB18022NOmd5At0XgVH\\\",\\\"name\\\":\\\"context_reload\\\",\\\"input\\\":{\\\"working_context_offload_uuid\\\":\\\"a1feee38-5460-45bb-8a77-90f6f629c2d9\\\"},\\\"content\\\":\\\"{\\\\\\\"working_context_offload_uuid\\\\\\\":\\\\\\\"a1feee38-5460-45bb-8a77-90f6f629c2d9\\\\\\\"}\\\",\\\"metadata\\\":{}}],\\\"metadata\\\":{\\\"_chat_usage\\\":{\\\"inputTokens\\\":630,\\\"outputTokens\\\":42,\\\"time\\\":2.357,\\\"totalTokens\\\":672}},\\\"timestamp\\\":\\\"2026-04-21 22:11:41.475\\\"},{\\\"id\\\":\\\"8be0a5a0-4131-4767-9f97-dcf480a41129\\\",\\\"name\\\":\\\"Assistant\\\",\\\"role\\\":\\\"TOOL\\\",\\\"content\\\":[{\\\"type\\\":\\\"tool_result\\\",\\\"id\\\":\\\"call_h6sPYwB18022NOmd5At0XgVH\\\",\\\"name\\\":\\\"context_reload\\\",\\\"output\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"[{\\\\\\\"id\\\\\\\":\\\\\\\"chatcmpl-DX65kqSIVa4LuQLkY7XcKBZxgtqvu\\\\\\\",\\\\\\\"name\\\\\\\":\\\\\\\"Assistant\\\\\\\",\\\\\\\"role\\\\\\\":\\\\\\\"ASSISTANT\\\\\\\",\\\\\\\"content\\\\\\\":[{\\\\\\\"type\\\\\\\":\\\\\\\"text\\\\\\\",\\\\\\\"text\\\\\\\":\\\\\\\"收到，这是你的第11条测试消息。有什么我可以帮你的吗？\\\\\\\"}],\\\\\\\"metadata\\\\\\\":{\\\\\\\"_chat_usage\\\\\\\":{\\\\\\\"inputTokens\\\\\\\":529,\\\\\\\"outputTokens\\\\\\\":17,\\\\\\\"time\\\\\\\":0.704,\\\\\\\"totalTokens\\\\\\\":546}},\\\\\\\"timestamp\\\\\\\":\\\\\\\"2026-04-21 22:10:12.589\\\\\\\"}]\\\"}],\\\"metadata\\\":{}}],\\\"metadata\\\":{},\\\"timestamp\\\":\\\"2026-04-21 22:11:41.477\\\"}]\"}],\"metadata\":{}}],\"metadata\":{},\"timestamp\":\"2026-04-21 22:11:43.840\"}]"
+        } ],
+        "metadata" : { }
+      } ],
+      "metadata" : { },
+      "timestamp" : "2026-04-21 22:11:46.491"
+    } ],
+    "412603f2-0278-41dc-9ca0-e0816ea1f0ac" : [ {
+      "id" : "713a27cf-29b3-4602-8147-aaf0b7c8274d",
+      "name" : "assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "text",
+        "text" : "这是您的第11条消息。有需要帮助的吗？<!-- CONTEXT_OFFLOAD: uuid=d73a3a81-004d-49fd-aba0-27d6b8019b7e -->"
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 762,
+          "outputTokens" : 11,
+          "time" : 0.717,
+          "totalTokens" : 773
+        },
+        "_compress_meta" : {
+          "offloaduuid" : "d73a3a81-004d-49fd-aba0-27d6b8019b7e",
+          "compressed_current_round" : true
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:39.117"
+    }, {
+      "id" : "chatcmpl-DX67AS9SNcxvoNgQfwWW9GSeyE2XE",
+      "name" : "Assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "tool_use",
+        "id" : "call_h6sPYwB18022NOmd5At0XgVH",
+        "name" : "context_reload",
+        "input" : {
+          "working_context_offload_uuid" : "a1feee38-5460-45bb-8a77-90f6f629c2d9"
+        },
+        "content" : "{\"working_context_offload_uuid\":\"a1feee38-5460-45bb-8a77-90f6f629c2d9\"}",
+        "metadata" : { }
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 630,
+          "outputTokens" : 42,
+          "time" : 2.357,
+          "totalTokens" : 672
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:41.475"
+    }, {
+      "id" : "8be0a5a0-4131-4767-9f97-dcf480a41129",
+      "name" : "Assistant",
+      "role" : "TOOL",
+      "content" : [ {
+        "type" : "tool_result",
+        "id" : "call_h6sPYwB18022NOmd5At0XgVH",
+        "name" : "context_reload",
+        "output" : [ {
+          "type" : "text",
+          "text" : "[{\"id\":\"chatcmpl-DX65kqSIVa4LuQLkY7XcKBZxgtqvu\",\"name\":\"Assistant\",\"role\":\"ASSISTANT\",\"content\":[{\"type\":\"text\",\"text\":\"收到，这是你的第11条测试消息。有什么我可以帮你的吗？\"}],\"metadata\":{\"_chat_usage\":{\"inputTokens\":529,\"outputTokens\":17,\"time\":0.704,\"totalTokens\":546}},\"timestamp\":\"2026-04-21 22:10:12.589\"}]"
+        } ],
+        "metadata" : { }
+      } ],
+      "metadata" : { },
+      "timestamp" : "2026-04-21 22:11:41.477"
+    } ],
+    "7f18fc19-6efe-49fb-a3c1-067a495d3411" : [ {
+      "id" : "6bec4bb7-0477-4301-a159-beb0a5e7cf9c",
+      "name" : "assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "text",
+        "text" : "I received your 11th test message. How can I assist you?<!-- CONTEXT_OFFLOAD: uuid=dcb5f34c-7adf-411f-8a05-dd5883f8827a -->"
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 764,
+          "outputTokens" : 15,
+          "time" : 0.909,
+          "totalTokens" : 779
+        },
+        "_compress_meta" : {
+          "offloaduuid" : "dcb5f34c-7adf-411f-8a05-dd5883f8827a",
+          "compressed_current_round" : true
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:33.070"
+    }, {
+      "id" : "chatcmpl-DX6738axrj2hxEd6a2vuOpFDTWHRe",
+      "name" : "Assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "tool_use",
+        "id" : "call_YVOK1vZvKjvdrlmqCME1VPYE",
+        "name" : "context_reload",
+        "input" : {
+          "working_context_offload_uuid" : "a1feee38-5460-45bb-8a77-90f6f629c2d9"
+        },
+        "content" : "{\"working_context_offload_uuid\":\"a1feee38-5460-45bb-8a77-90f6f629c2d9\"}",
+        "metadata" : { }
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 633,
+          "outputTokens" : 42,
+          "time" : 2.463,
+          "totalTokens" : 675
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:35.535"
+    }, {
+      "id" : "659382d7-afc2-4d7c-8171-1f33349334c2",
+      "name" : "Assistant",
+      "role" : "TOOL",
+      "content" : [ {
+        "type" : "tool_result",
+        "id" : "call_YVOK1vZvKjvdrlmqCME1VPYE",
+        "name" : "context_reload",
+        "output" : [ {
+          "type" : "text",
+          "text" : "[{\"id\":\"chatcmpl-DX65kqSIVa4LuQLkY7XcKBZxgtqvu\",\"name\":\"Assistant\",\"role\":\"ASSISTANT\",\"content\":[{\"type\":\"text\",\"text\":\"收到，这是你的第11条测试消息。有什么我可以帮你的吗？\"}],\"metadata\":{\"_chat_usage\":{\"inputTokens\":529,\"outputTokens\":17,\"time\":0.704,\"totalTokens\":546}},\"timestamp\":\"2026-04-21 22:10:12.589\"}]"
+        } ],
+        "metadata" : { }
+      } ],
+      "metadata" : { },
+      "timestamp" : "2026-04-21 22:11:35.536"
+    } ],
+    "2cd93e2d-8d38-4f1d-9401-8a5f55dc63ac" : [ {
+      "id" : "3af8135f-5283-49a4-add7-88a5465f9f5a",
+      "name" : "assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "text",
+        "text" : "这是你的第11条测试消息。需要帮助吗？<!-- CONTEXT_OFFLOAD: uuid=412603f2-0278-41dc-9ca0-e0816ea1f0ac -->"
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 763,
+          "outputTokens" : 12,
+          "time" : 1.115,
+          "totalTokens" : 775
+        },
+        "_compress_meta" : {
+          "offloaduuid" : "412603f2-0278-41dc-9ca0-e0816ea1f0ac",
+          "compressed_current_round" : true
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:42.594"
+    }, {
+      "id" : "chatcmpl-DX67Cid6GGkmn0JfSGV5mlX7u0sCW",
+      "name" : "Assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "tool_use",
+        "id" : "call_qTn5IoRS3EoX4v5KIVbLAadI",
+        "name" : "context_reload",
+        "input" : {
+          "working_context_offload_uuid" : "412603f2-0278-41dc-9ca0-e0816ea1f0ac"
+        },
+        "content" : "{\"working_context_offload_uuid\":\"412603f2-0278-41dc-9ca0-e0816ea1f0ac\"}",
+        "metadata" : { }
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 629,
+          "outputTokens" : 39,
+          "time" : 1.236,
+          "totalTokens" : 668
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:43.831"
+    }, {
+      "id" : "185ac17e-94ed-420a-a962-5623496870d0",
+      "name" : "Assistant",
+      "role" : "TOOL",
+      "content" : [ {
+        "type" : "tool_result",
+        "id" : "call_qTn5IoRS3EoX4v5KIVbLAadI",
+        "name" : "context_reload",
+        "output" : [ {
+          "type" : "text",
+          "text" : "[{\"id\":\"713a27cf-29b3-4602-8147-aaf0b7c8274d\",\"name\":\"assistant\",\"role\":\"ASSISTANT\",\"content\":[{\"type\":\"text\",\"text\":\"这是您的第11条消息。有需要帮助的吗？<!-- CONTEXT_OFFLOAD: uuid=d73a3a81-004d-49fd-aba0-27d6b8019b7e -->\"}],\"metadata\":{\"_chat_usage\":{\"inputTokens\":762,\"outputTokens\":11,\"time\":0.717,\"totalTokens\":773},\"_compress_meta\":{\"offloaduuid\":\"d73a3a81-004d-49fd-aba0-27d6b8019b7e\",\"compressed_current_round\":true}},\"timestamp\":\"2026-04-21 22:11:39.117\"},{\"id\":\"chatcmpl-DX67AS9SNcxvoNgQfwWW9GSeyE2XE\",\"name\":\"Assistant\",\"role\":\"ASSISTANT\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_h6sPYwB18022NOmd5At0XgVH\",\"name\":\"context_reload\",\"input\":{\"working_context_offload_uuid\":\"a1feee38-5460-45bb-8a77-90f6f629c2d9\"},\"content\":\"{\\\"working_context_offload_uuid\\\":\\\"a1feee38-5460-45bb-8a77-90f6f629c2d9\\\"}\",\"metadata\":{}}],\"metadata\":{\"_chat_usage\":{\"inputTokens\":630,\"outputTokens\":42,\"time\":2.357,\"totalTokens\":672}},\"timestamp\":\"2026-04-21 22:11:41.475\"},{\"id\":\"8be0a5a0-4131-4767-9f97-dcf480a41129\",\"name\":\"Assistant\",\"role\":\"TOOL\",\"content\":[{\"type\":\"tool_result\",\"id\":\"call_h6sPYwB18022NOmd5At0XgVH\",\"name\":\"context_reload\",\"output\":[{\"type\":\"text\",\"text\":\"[{\\\"id\\\":\\\"chatcmpl-DX65kqSIVa4LuQLkY7XcKBZxgtqvu\\\",\\\"name\\\":\\\"Assistant\\\",\\\"role\\\":\\\"ASSISTANT\\\",\\\"content\\\":[{\\\"type\\\":\\\"text\\\",\\\"text\\\":\\\"收到，这是你的第11条测试消息。有什么我可以帮你的吗？\\\"}],\\\"metadata\\\":{\\\"_chat_usage\\\":{\\\"inputTokens\\\":529,\\\"outputTokens\\\":17,\\\"time\\\":0.704,\\\"totalTokens\\\":546}},\\\"timestamp\\\":\\\"2026-04-21 22:10:12.589\\\"}]\"}],\"metadata\":{}}],\"metadata\":{},\"timestamp\":\"2026-04-21 22:11:41.477\"}]"
+        } ],
+        "metadata" : { }
+      } ],
+      "metadata" : { },
+      "timestamp" : "2026-04-21 22:11:43.840"
+    } ],
+    "b9222cce-a062-4f00-840e-c3b586a66d23" : [ {
+      "id" : "chatcmpl-DX66usfSig7g8PHbL7jHPS9UbGUSX",
+      "name" : "Assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "tool_use",
+        "id" : "call_Am3HCnlBOVvqGQksPhcGH7Ai",
+        "name" : "context_reload",
+        "input" : {
+          "working_context_offload_uuid" : "a1feee38-5460-45bb-8a77-90f6f629c2d9"
+        },
+        "content" : "{\"working_context_offload_uuid\":\"a1feee38-5460-45bb-8a77-90f6f629c2d9\"}",
+        "metadata" : { }
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 580,
+          "outputTokens" : 42,
+          "time" : 3.965,
+          "totalTokens" : 622
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:25.298"
+    }, {
+      "id" : "7d0e1d0c-83d2-4c48-bba4-93e6e49d3d4f",
+      "name" : "Assistant",
+      "role" : "TOOL",
+      "content" : [ {
+        "type" : "tool_result",
+        "id" : "call_Am3HCnlBOVvqGQksPhcGH7Ai",
+        "name" : "context_reload",
+        "output" : [ {
+          "type" : "text",
+          "text" : "[{\"id\":\"chatcmpl-DX65kqSIVa4LuQLkY7XcKBZxgtqvu\",\"name\":\"Assistant\",\"role\":\"ASSISTANT\",\"content\":[{\"type\":\"text\",\"text\":\"收到，这是你的第11条测试消息。有什么我可以帮你的吗？\"}],\"metadata\":{\"_chat_usage\":{\"inputTokens\":529,\"outputTokens\":17,\"time\":0.704,\"totalTokens\":546}},\"timestamp\":\"2026-04-21 22:10:12.589\"}]"
+        } ],
+        "metadata" : { }
+      } ],
+      "metadata" : { },
+      "timestamp" : "2026-04-21 22:11:25.423"
+    } ],
+    "3c0098ff-6ee6-429f-9ca0-2eedd789f617" : [ {
+      "id" : "436296c0-7ba0-4c7e-b2c0-497326402833",
+      "name" : "assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "text",
+        "text" : "Received. This is your 11th test message. How may I assist you?<!-- CONTEXT_OFFLOAD: uuid=b9222cce-a062-4f00-840e-c3b586a66d23 -->"
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 713,
+          "outputTokens" : 17,
+          "time" : 0.802,
+          "totalTokens" : 730
+        },
+        "_compress_meta" : {
+          "offloaduuid" : "b9222cce-a062-4f00-840e-c3b586a66d23",
+          "compressed_current_round" : true
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:26.568"
+    }, {
+      "id" : "chatcmpl-DX66wnonaUOtmiszfGRb9hHXJl47y",
+      "name" : "Assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "tool_use",
+        "id" : "call_YgUWeWhFn5Gc7Hquaol7dp4j",
+        "name" : "context_reload",
+        "input" : {
+          "working_context_offload_uuid" : "a1feee38-5460-45bb-8a77-90f6f629c2d9"
+        },
+        "content" : "{\"working_context_offload_uuid\":\"a1feee38-5460-45bb-8a77-90f6f629c2d9\"}",
+        "metadata" : { }
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 633,
+          "outputTokens" : 42,
+          "time" : 0.95,
+          "totalTokens" : 675
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:27.519"
+    }, {
+      "id" : "c6cab55d-d979-4ae2-b7e7-ab96d7363dac",
+      "name" : "Assistant",
+      "role" : "TOOL",
+      "content" : [ {
+        "type" : "tool_result",
+        "id" : "call_YgUWeWhFn5Gc7Hquaol7dp4j",
+        "name" : "context_reload",
+        "output" : [ {
+          "type" : "text",
+          "text" : "[{\"id\":\"chatcmpl-DX65kqSIVa4LuQLkY7XcKBZxgtqvu\",\"name\":\"Assistant\",\"role\":\"ASSISTANT\",\"content\":[{\"type\":\"text\",\"text\":\"收到，这是你的第11条测试消息。有什么我可以帮你的吗？\"}],\"metadata\":{\"_chat_usage\":{\"inputTokens\":529,\"outputTokens\":17,\"time\":0.704,\"totalTokens\":546}},\"timestamp\":\"2026-04-21 22:10:12.589\"}]"
+        } ],
+        "metadata" : { }
+      } ],
+      "metadata" : { },
+      "timestamp" : "2026-04-21 22:11:27.521"
+    } ],
+    "f6d2abe9-42e8-4bf7-be9e-27f74ebdc072" : [ {
+      "id" : "05dbb821-00bf-4161-a0d7-3be57e0c1f4d",
+      "name" : "assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "text",
+        "text" : "Received. This is your 11th test message. How may I assist you?<!-- CONTEXT_OFFLOAD: uuid=3c0098ff-6ee6-429f-9ca0-2eedd789f617 -->"
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 766,
+          "outputTokens" : 17,
+          "time" : 0.789,
+          "totalTokens" : 783
+        },
+        "_compress_meta" : {
+          "offloaduuid" : "3c0098ff-6ee6-429f-9ca0-2eedd789f617",
+          "compressed_current_round" : true
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:28.312"
+    }, {
+      "id" : "chatcmpl-DX66yJTl1PTip6w6sAVgU9KC2QFpJ",
+      "name" : "Assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "tool_use",
+        "id" : "call_RJPOkY6x9clhHlAtYtx9qv3b",
+        "name" : "context_reload",
+        "input" : {
+          "working_context_offload_uuid" : "a1feee38-5460-45bb-8a77-90f6f629c2d9"
+        },
+        "content" : "{\"working_context_offload_uuid\":\"a1feee38-5460-45bb-8a77-90f6f629c2d9\"}",
+        "metadata" : { }
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 635,
+          "outputTokens" : 42,
+          "time" : 1.484,
+          "totalTokens" : 677
+        }
+      },
+      "timestamp" : "2026-04-21 22:11:29.798"
+    }, {
+      "id" : "a39edf17-bf5e-47d9-b4a8-0b66eab2a001",
+      "name" : "Assistant",
+      "role" : "TOOL",
+      "content" : [ {
+        "type" : "tool_result",
+        "id" : "call_RJPOkY6x9clhHlAtYtx9qv3b",
+        "name" : "context_reload",
+        "output" : [ {
+          "type" : "text",
+          "text" : "[{\"id\":\"chatcmpl-DX65kqSIVa4LuQLkY7XcKBZxgtqvu\",\"name\":\"Assistant\",\"role\":\"ASSISTANT\",\"content\":[{\"type\":\"text\",\"text\":\"收到，这是你的第11条测试消息。有什么我可以帮你的吗？\"}],\"metadata\":{\"_chat_usage\":{\"inputTokens\":529,\"outputTokens\":17,\"time\":0.704,\"totalTokens\":546}},\"timestamp\":\"2026-04-21 22:10:12.589\"}]"
+        } ],
+        "metadata" : { }
+      } ],
+      "metadata" : { },
+      "timestamp" : "2026-04-21 22:11:29.800"
+    } ],
+    "a1feee38-5460-45bb-8a77-90f6f629c2d9" : [ {
+      "id" : "chatcmpl-DX65kqSIVa4LuQLkY7XcKBZxgtqvu",
+      "name" : "Assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "text",
+        "text" : "收到，这是你的第11条测试消息。有什么我可以帮你的吗？"
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 529,
+          "outputTokens" : 17,
+          "time" : 0.704,
+          "totalTokens" : 546
+        }
+      },
+      "timestamp" : "2026-04-21 22:10:12.589"
+    } ]
+  }
+}

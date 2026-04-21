@@ -1,0 +1,9 @@
+{
+  "largePayloadThreshold" : 300,
+  "lastKeep" : 2,
+  "maxToken" : 4096,
+  "minConsecutiveToolMessages" : 100,
+  "msgThreshold" : 4,
+  "strategyName" : "CURRENT_ROUND_LARGE_MESSAGE_SUMMARY",
+  "tokenRatio" : 0.3
+}

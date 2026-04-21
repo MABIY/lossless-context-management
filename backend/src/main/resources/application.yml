@@ -4,3 +4,17 @@ server:
 spring:
   application:
     name: backend
+
+agentscope:
+  model:
+    provider: openai          # openai / dashscope
+    api-key: ${OPENAI_API_KEY:}  # fallback: set in application-local.yml or env var
+    model-name: gpt-4o
+    base-url:                 # optional, custom base-url
+  memory:
+    msg-threshold: 10         # low threshold for POC demo
+    last-keep: 4
+    token-ratio: 0.3
+    max-token: 4096
+  session:
+    dir: ./sessions           # JSON file storage directory

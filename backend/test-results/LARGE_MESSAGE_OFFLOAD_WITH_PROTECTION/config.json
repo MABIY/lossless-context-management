@@ -1,0 +1,9 @@
+{
+  "largePayloadThreshold" : 500,
+  "lastKeep" : 4,
+  "maxToken" : 4096,
+  "minConsecutiveToolMessages" : 100,
+  "msgThreshold" : 6,
+  "strategyName" : "LARGE_MESSAGE_OFFLOAD_WITH_PROTECTION",
+  "tokenRatio" : 0.3
+}

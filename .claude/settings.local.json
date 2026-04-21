@@ -1,7 +1,25 @@
 {
   "permissions": {
     "allow": [
-      "Bash(grep -E \"\\\\.\\(gradle|pom\\\\.xml\\)$|build\\\\.gradle\")"
+      "Bash(*)",
+      "Read(*)",
+      "Write(*)",
+      "Edit(*)",
+      "Glob(*)",
+      "Grep(*)",
+      "WebFetch(*)",
+      "WebSearch(*)",
+      "Task(*)",
+      "NotebookEdit(*)",
+      "Bash(curl:*)",
+      "Bash(python3:*)",
+      "Bash(pkill:*)",
+      "Bash(pgrep:*)",
+      "Bash(kill:*)",
+      "Bash(lsof:*)",
+      "Bash(xargs kill:*)",
+      "Bash(export:*)",
+      "Bash(npm create vite:*)"
     ]
   }
 }
