@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -sL -o D:/project/lossless-context-management/backend/gradle/wrapper/gradle-wrapper.jar \"https://raw.githubusercontent.com/gradle/gradle/v8.11.1/gradle/wrapper/gradle-wrapper.jar\")",
+      "Bash(gradle:*)",
+      "Bash(/d/software/gradle/bin/gradle wrapper:*)",
+      "Bash(./gradlew.bat build:*)"
+    ]
+  }
+}
