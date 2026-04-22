@@ -35,8 +35,8 @@ public class ContextViewResponse {
     public static class CompressionEventView {
         private String strategy;
         private String timestamp;
-        private int messagesBefore;
-        private int messagesAfter;
-        private int tokensSaved;
+        private int compressedMessageCount;
+        private int compressInputToken;
+        private int compressOutputToken;
     }
 }

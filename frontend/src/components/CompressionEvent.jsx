@@ -6,8 +6,8 @@ export default function CompressionEvent({ event }) {
         <span className="event-time">{event.timestamp}</span>
       </div>
       <div className="event-details">
-        <span>Messages: {event.messagesBefore} → {event.messagesAfter}</span>
-        <span className="event-tokens">Tokens saved: {event.tokensSaved}</span>
+        <span>Compressed: {event.compressedMessageCount} messages</span>
+        <span className="event-tokens">Tokens: {event.compressInputToken} → {event.compressOutputToken}</span>
       </div>
     </div>
   );

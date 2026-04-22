@@ -8,12 +8,17 @@ import io.agentscope.core.ReActAgent;
 import io.agentscope.core.memory.autocontext.AutoContextConfig;
 import io.agentscope.core.memory.autocontext.AutoContextHook;
 import io.agentscope.core.memory.autocontext.AutoContextMemory;
+import io.agentscope.core.message.ContentBlock;
 import io.agentscope.core.message.Msg;
 import io.agentscope.core.message.MsgRole;
+import io.agentscope.core.message.TextBlock;
+import io.agentscope.core.message.ToolResultBlock;
+import io.agentscope.core.message.ToolUseBlock;
 import io.agentscope.core.model.Model;
 import io.agentscope.core.tool.Toolkit;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import io.agentscope.core.session.JsonSession;
@@ -38,10 +43,12 @@ public class ChatService {
     /** Per-session state: agent + memory */
     private final ConcurrentHashMap<String, AgentSession> sessions = new ConcurrentHashMap<>();
 
-    public ChatService(Model chatModel, AutoContextConfig autoContextConfig, SessionManager sessionManager) {
+    public ChatService(Model chatModel, AutoContextConfig autoContextConfig, SessionManager sessionManager,
+                       @Value("${agentscope.demo.dir:./test-results}") String demoDirPath) {
         this.chatModel = chatModel;
         this.autoContextConfig = autoContextConfig;
         this.sessionManager = sessionManager;
+        this.demoDir = Path.of(demoDirPath);
     }
 
     /**
@@ -145,9 +152,9 @@ public class ChatService {
                 .map(evt -> ContextViewResponse.CompressionEventView.builder()
                         .strategy(evt.getEventType() != null ? evt.getEventType() : "unknown")
                         .timestamp(String.valueOf(evt.getTimestamp()))
-                        .messagesBefore(evt.getTokenBefore())
-                        .messagesAfter(evt.getTokenAfter())
-                        .tokensSaved(evt.getTokenReduction())
+                        .compressedMessageCount(evt.getCompressedMessageCount())
+                        .compressInputToken(evt.getCompressInputToken())
+                        .compressOutputToken(evt.getCompressOutputToken())
                         .build())
                 .toList();
 
@@ -204,10 +211,48 @@ public class ChatService {
         return msgs.stream()
                 .map(msg -> ContextViewResponse.MessageView.builder()
                         .role(msg.getRole() != null ? msg.getRole().name() : "unknown")
-                        .content(msg.getTextContent() != null ? msg.getTextContent() : "")
+                        .content(extractContent(msg))
                         .name(msg.getName() != null ? msg.getName() : "")
                         .build())
                 .toList();
+    }
+
+    /**
+     * Extract readable content from a Msg, including tool_use and tool_result blocks.
+     */
+    private String extractContent(Msg msg) {
+        String text = msg.getTextContent();
+        if (text != null && !text.isEmpty()) {
+            return text;
+        }
+        // Fallback: build content from all content blocks
+        StringBuilder sb = new StringBuilder();
+        List<ContentBlock> contentBlocks = msg.getContent();
+        if (contentBlocks != null) {
+            for (ContentBlock block : contentBlocks) {
+                if (block instanceof ToolUseBlock toolUse) {
+                    sb.append("[Tool Call: ").append(toolUse.getName());
+                    if (toolUse.getInput() != null && !toolUse.getInput().toString().equals("{}")) {
+                        sb.append(" | input: ").append(toolUse.getInput());
+                    }
+                    sb.append("]");
+                } else if (block instanceof ToolResultBlock toolResult) {
+                    sb.append("[Tool Result: ").append(toolResult.getName());
+                    List<ContentBlock> outputs = toolResult.getOutput();
+                    if (outputs != null) {
+                        for (ContentBlock out : outputs) {
+                            if (out instanceof TextBlock textBlock) {
+                                sb.append(" | ").append(textBlock.getText());
+                            }
+                        }
+                    }
+                    sb.append("]");
+                } else if (block instanceof TextBlock textBlock) {
+                    sb.append(textBlock.getText());
+                }
+            }
+        }
+        return sb.toString();
     }
 
     /**
@@ -215,7 +260,19 @@ public class ChatService {
      */
     // ========== Demo / Strategy Testing ==========
 
-    private static final Path DEMO_DIR = Path.of("test-results");
+    private final Path demoDir;
+
+    public Path getDemoDir() {
+        // 1. 配置路径存在 → 直接用
+        if (Files.isDirectory(demoDir)) return demoDir;
+        // 2. 尝试 backend/ 下的相对路径
+        Path backendDir = Path.of("test-results");
+        if (Files.isDirectory(backendDir)) return backendDir;
+        // 3. 尝试项目根目录下的 backend/test-results/
+        Path projectRoot = Path.of("backend/test-results");
+        if (Files.isDirectory(projectRoot)) return projectRoot;
+        return demoDir; // 返回默认值，让后续逻辑报错
+    }
     private static final String[] STRATEGY_NAMES = {
             "TOOL_INVOCATION_COMPRESS",
             "LARGE_MESSAGE_OFFLOAD_WITH_PROTECTION",
@@ -231,7 +288,7 @@ public class ChatService {
     public List<Map<String, Object>> listDemoStrategies() {
         List<Map<String, Object>> strategies = new ArrayList<>();
         for (String name : STRATEGY_NAMES) {
-            Path dir = DEMO_DIR.resolve(name);
+            Path dir = getDemoDir().resolve(name);
             if (Files.exists(dir.resolve("config.json"))) {
                 strategies.add(Map.of("name", name, "hasData", true));
             } else {
@@ -245,7 +302,7 @@ public class ChatService {
      * Load a demo strategy's config.
      */
     public Map<String, Object> getDemoConfig(String strategyName) {
-        Path configPath = DEMO_DIR.resolve(strategyName).resolve("config.json");
+        Path configPath = getDemoDir().resolve(strategyName).resolve("config.json");
         if (!Files.exists(configPath)) {
             throw new RuntimeException("Strategy not found: " + strategyName);
         }
@@ -262,7 +319,7 @@ public class ChatService {
      * Load a demo strategy's session with its test config and return the context view.
      */
     public ContextViewResponse getDemoContext(String strategyName) {
-        Path dir = DEMO_DIR.resolve(strategyName);
+        Path dir = getDemoDir().resolve(strategyName);
         Path configPath = dir.resolve("config.json");
 
         if (!Files.exists(configPath)) {
@@ -322,9 +379,9 @@ public class ChatService {
                 .map(evt -> ContextViewResponse.CompressionEventView.builder()
                         .strategy(evt.getEventType() != null ? evt.getEventType() : "unknown")
                         .timestamp(String.valueOf(evt.getTimestamp()))
-                        .messagesBefore(evt.getTokenBefore())
-                        .messagesAfter(evt.getTokenAfter())
-                        .tokensSaved(evt.getTokenReduction())
+                        .compressedMessageCount(evt.getCompressedMessageCount())
+                        .compressInputToken(evt.getCompressInputToken())
+                        .compressOutputToken(evt.getCompressOutputToken())
                         .build())
                 .toList();
 

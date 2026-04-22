@@ -2,6 +2,8 @@ server:
   port: 8080
 
 spring:
+  profiles:
+    active: local
   application:
     name: backend
 
@@ -18,3 +20,5 @@ agentscope:
     max-token: 4096
   session:
     dir: ./sessions           # JSON file storage directory
+  demo:
+    dir: ./test-results       # Demo strategy test data directory

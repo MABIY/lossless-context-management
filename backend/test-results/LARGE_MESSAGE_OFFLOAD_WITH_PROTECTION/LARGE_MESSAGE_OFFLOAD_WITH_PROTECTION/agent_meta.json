@@ -1,6 +1,6 @@
 {
-  "id" : "8aa4af38-0bfc-475d-b6a5-e1d947e879b5",
+  "id" : "3c878844-035f-4020-a662-fa99c4a5424d",
   "name" : "Assistant",
-  "description" : "Agent(8aa4af38-0bfc-475d-b6a5-e1d947e879b5) Assistant",
-  "systemPrompt" : "You are a helpful assistant. Be concise."
+  "description" : "Agent(3c878844-035f-4020-a662-fa99c4a5424d) Assistant",
+  "systemPrompt" : "你是一个有帮助的助手。请用中文回答。"
 }
