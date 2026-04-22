@@ -1,111 +1,12 @@
 {
   "offloadContext" : {
-    "87938cd7-468f-4d8d-825d-00d79e99aed1" : [ {
-      "id" : "0ac91597-5c4c-45ae-9a8c-d2efe44c5277",
-      "name" : "assistant",
-      "role" : "ASSISTANT",
-      "content" : [ {
-        "type" : "text",
-        "text" : "Definition of 'null': Used in computer science, relates to monad, functor, applicative.<!-- CONTEXT_OFFLOAD: uuid=917a8951-3a1f-47a9-807a-879888d83ce2 -->"
-      } ],
-      "metadata" : {
-        "_chat_usage" : {
-          "inputTokens" : 666,
-          "outputTokens" : 21,
-          "time" : 1.841,
-          "totalTokens" : 687
-        },
-        "_compress_meta" : {
-          "offloaduuid" : "917a8951-3a1f-47a9-807a-879888d83ce2",
-          "compressed_current_round" : true
-        }
-      },
-      "timestamp" : "2026-04-22 15:11:02.546"
-    }, {
-      "id" : "chatcmpl-DXM1esT9ad1J1TjSmzovru3sdk3gI",
+    "f0cfa9dd-af99-4cc4-b582-75aa5961c128" : [ {
+      "id" : "chatcmpl-DXOOcP0U9IFSurPsozfRWKMQ7XeJP",
       "name" : "Assistant",
       "role" : "ASSISTANT",
       "content" : [ {
         "type" : "tool_use",
-        "id" : "call_4ygkqVn2j0PGT1tpekIR5PZH",
-        "name" : "context_reload",
-        "input" : {
-          "working_context_offload_uuid" : "917a8951-3a1f-47a9-807a-879888d83ce2"
-        },
-        "content" : "{\"working_context_offload_uuid\":\"917a8951-3a1f-47a9-807a-879888d83ce2\"}",
-        "metadata" : { }
-      } ],
-      "metadata" : {
-        "_chat_usage" : {
-          "inputTokens" : 586,
-          "outputTokens" : 40,
-          "time" : 1.75,
-          "totalTokens" : 626
-        }
-      },
-      "timestamp" : "2026-04-22 15:11:04.297"
-    }, {
-      "id" : "c94b668e-8d9b-4692-81f5-a1cbb13d635e",
-      "name" : "Assistant",
-      "role" : "TOOL",
-      "content" : [ {
-        "type" : "tool_result",
-        "id" : "call_4ygkqVn2j0PGT1tpekIR5PZH",
-        "name" : "context_reload",
-        "output" : [ {
-          "type" : "text",
-          "text" : "[{\"id\":\"a59f579e-94c6-4839-a967-f2c0f219bf31\",\"name\":\"assistant\",\"role\":\"ASSISTANT\",\"content\":[{\"type\":\"text\",\"text\":\"Definition of 'null': Used in computer science, relates to monad, functor, applicative.<!-- CONTEXT_OFFLOAD: uuid=7c9b7cdb-b09f-462e-af74-2fc9f8369866 -->\"}],\"metadata\":{\"_chat_usage\":{\"inputTokens\":607,\"outputTokens\":21,\"time\":3.18,\"totalTokens\":628},\"_compress_meta\":{\"offloaduuid\":\"7c9b7cdb-b09f-462e-af74-2fc9f8369866\",\"compressed_current_round\":true}},\"timestamp\":\"2026-04-22 15:10:58.572\"},{\"id\":\"chatcmpl-DXM1aj02VYLzXKhR3RDucRYdkJctc\",\"name\":\"Assistant\",\"role\":\"ASSISTANT\",\"content\":[{\"type\":\"tool_use\",\"id\":\"call_NyTCX031mKtw4QRjiRy0i78H\",\"name\":\"mock_lookup\",\"input\":{},\"content\":\"{}\",\"metadata\":{}}],\"metadata\":{\"_chat_usage\":{\"inputTokens\":586,\"outputTokens\":10,\"time\":2.13,\"totalTokens\":596}},\"timestamp\":\"2026-04-22 15:11:00.704\"},{\"id\":\"5e4a7bef-370e-4e1d-b261-80602ab3e712\",\"name\":\"Assistant\",\"role\":\"TOOL\",\"content\":[{\"type\":\"tool_result\",\"id\":\"call_NyTCX031mKtw4QRjiRy0i78H\",\"name\":\"mock_lookup\",\"output\":[{\"type\":\"text\",\"text\":\"\\\"Definition of 'null': A concept widely used in computer science. Key properties: composability, referential transparency, type safety. Related terms: monad, functor, applicative.\\\"\"}],\"metadata\":{}}],\"metadata\":{},\"timestamp\":\"2026-04-22 15:11:00.705\"}]"
-        } ],
-        "metadata" : { }
-      } ],
-      "metadata" : { },
-      "timestamp" : "2026-04-22 15:11:04.303"
-    } ],
-    "294e5db3-6821-4664-875f-e35834036d20" : [ {
-      "id" : "chatcmpl-DXM1pZEQTMGc2N6olpDjbIdEfo5y1",
-      "name" : "Assistant",
-      "role" : "ASSISTANT",
-      "content" : [ {
-        "type" : "tool_use",
-        "id" : "call_GrxF53mKtiNERye55L7W98DN",
-        "name" : "mock_search",
-        "input" : { },
-        "content" : "{}",
-        "metadata" : { }
-      } ],
-      "metadata" : {
-        "_chat_usage" : {
-          "inputTokens" : 747,
-          "outputTokens" : 10,
-          "time" : 0.727,
-          "totalTokens" : 757
-        }
-      },
-      "timestamp" : "2026-04-22 15:11:13.746"
-    }, {
-      "id" : "487ccdf1-ef24-4cbb-9c10-8b908d9a88b6",
-      "name" : "Assistant",
-      "role" : "TOOL",
-      "content" : [ {
-        "type" : "tool_result",
-        "id" : "call_GrxF53mKtiNERye55L7W98DN",
-        "name" : "mock_search",
-        "output" : [ {
-          "type" : "text",
-          "text" : "\"Search results for 'null': Found 3 relevant articles. Article 1: Introduction to the topic with key concepts explained. Article 2: Advanced techniques and best practices for implementation. Article 3: Case studies showing real-world applications and outcomes.\""
-        } ],
-        "metadata" : { }
-      } ],
-      "metadata" : { },
-      "timestamp" : "2026-04-22 15:11:13.747"
-    } ],
-    "8fd1decd-71f8-42da-98a3-250e1f51a1cd" : [ {
-      "id" : "chatcmpl-DXM1vs83Wc3aNm4J0E8s0gwTRTP3o",
-      "name" : "Assistant",
-      "role" : "ASSISTANT",
-      "content" : [ {
-        "type" : "tool_use",
-        "id" : "call_6Kp2Ubqm4AG1JMdrcCXVBZdB",
+        "id" : "call_gR7A4zWir1Ce20vXqBRCxH3K",
         "name" : "mock_calculate",
         "input" : { },
         "content" : "{}",
@@ -113,20 +14,20 @@
       } ],
       "metadata" : {
         "_chat_usage" : {
-          "inputTokens" : 996,
+          "inputTokens" : 575,
           "outputTokens" : 11,
-          "time" : 0.75,
-          "totalTokens" : 1007
+          "time" : 0.645,
+          "totalTokens" : 586
         }
       },
-      "timestamp" : "2026-04-22 15:11:19.777"
+      "timestamp" : "2026-04-22 17:42:54.958"
     }, {
-      "id" : "d7ff46f4-c9dc-4315-b255-cc8eb491208a",
+      "id" : "86516464-5a73-4094-b57c-ce6351953bbe",
       "name" : "Assistant",
       "role" : "TOOL",
       "content" : [ {
         "type" : "tool_result",
-        "id" : "call_6Kp2Ubqm4AG1JMdrcCXVBZdB",
+        "id" : "call_gR7A4zWir1Ce20vXqBRCxH3K",
         "name" : "mock_calculate",
         "output" : [ {
           "type" : "text",
@@ -135,36 +36,91 @@
         "metadata" : { }
       } ],
       "metadata" : { },
-      "timestamp" : "2026-04-22 15:11:19.779"
+      "timestamp" : "2026-04-22 17:42:54.958"
     } ],
-    "f49a351c-ba2f-4efe-960d-ba1e5d8fa6c2" : [ {
-      "id" : "d509521e-0c75-4a0e-b20d-0c0e05493993",
-      "name" : "assistant",
-      "role" : "ASSISTANT",
-      "content" : [ {
-        "type" : "text",
-        "text" : "Definition of 'null': A concept widely used in computer science with properties such as composability, referential transparency, and type safety. It is related to terms like monad, functor, and applicative.<!-- CONTEXT_OFFLOAD: uuid=87938cd7-468f-4d8d-825d-00d79e99aed1 -->"
-      } ],
-      "metadata" : {
-        "_chat_usage" : {
-          "inputTokens" : 1113,
-          "outputTokens" : 43,
-          "time" : 2.089,
-          "totalTokens" : 1156
-        },
-        "_compress_meta" : {
-          "offloaduuid" : "87938cd7-468f-4d8d-825d-00d79e99aed1",
-          "compressed_current_round" : true
-        }
-      },
-      "timestamp" : "2026-04-22 15:11:06.404"
-    }, {
-      "id" : "chatcmpl-DXM1iVdwo6HQQUUfHlQBOeOENkVVR",
+    "f2746be8-8896-44b0-9ce9-f1850858fa88" : [ {
+      "id" : "chatcmpl-DXOOo7f6nWKhW0hSbLfyHHmzZwAbz",
       "name" : "Assistant",
       "role" : "ASSISTANT",
       "content" : [ {
         "type" : "tool_use",
-        "id" : "call_HgMgbZU5r3FgWS9iQrFghzgD",
+        "id" : "call_6Evszrmyj3EFipUx06OSuBLE",
+        "name" : "mock_calculate",
+        "input" : { },
+        "content" : "{}",
+        "metadata" : { }
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 1306,
+          "outputTokens" : 11,
+          "time" : 0.867,
+          "totalTokens" : 1317
+        }
+      },
+      "timestamp" : "2026-04-22 17:43:06.646"
+    }, {
+      "id" : "15ff80ba-c693-4286-bb49-92cbb9059fff",
+      "name" : "Assistant",
+      "role" : "TOOL",
+      "content" : [ {
+        "type" : "tool_result",
+        "id" : "call_6Evszrmyj3EFipUx06OSuBLE",
+        "name" : "mock_calculate",
+        "output" : [ {
+          "type" : "text",
+          "text" : "\"Calculation result for 'null': The answer is 42. Steps: parse expression, evaluate terms, apply order of operations.\""
+        } ],
+        "metadata" : { }
+      } ],
+      "metadata" : { },
+      "timestamp" : "2026-04-22 17:43:06.646"
+    } ],
+    "001d1e44-9ad3-407f-b223-ae07b1fa8647" : [ {
+      "id" : "chatcmpl-DXOOkH9nX5OnZQ8sSOejIYqrsX8Va",
+      "name" : "Assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "tool_use",
+        "id" : "call_tUBCV4rbSVRNrl4oxrGbavuH",
+        "name" : "mock_search",
+        "input" : { },
+        "content" : "{}",
+        "metadata" : { }
+      } ],
+      "metadata" : {
+        "_chat_usage" : {
+          "inputTokens" : 1014,
+          "outputTokens" : 10,
+          "time" : 0.759,
+          "totalTokens" : 1024
+        }
+      },
+      "timestamp" : "2026-04-22 17:43:02.622"
+    }, {
+      "id" : "2f3971ba-6bf6-4868-b2f9-345f11a9cb7d",
+      "name" : "Assistant",
+      "role" : "TOOL",
+      "content" : [ {
+        "type" : "tool_result",
+        "id" : "call_tUBCV4rbSVRNrl4oxrGbavuH",
+        "name" : "mock_search",
+        "output" : [ {
+          "type" : "text",
+          "text" : "\"Search results for 'null': Found 3 relevant articles. Article 1: Introduction to the topic with key concepts explained. Article 2: Advanced techniques and best practices for implementation. Article 3: Case studies showing real-world applications and outcomes.\""
+        } ],
+        "metadata" : { }
+      } ],
+      "metadata" : { },
+      "timestamp" : "2026-04-22 17:43:02.622"
+    } ],
+    "8824dc4e-3f54-41aa-bbb0-236d97fce97d" : [ {
+      "id" : "chatcmpl-DXOOet3fRzOoy2ukkVqM48cfK5BIb",
+      "name" : "Assistant",
+      "role" : "ASSISTANT",
+      "content" : [ {
+        "type" : "tool_use",
+        "id" : "call_MobkLrYiKxZmzfu1GXVD8us6",
         "name" : "mock_lookup",
         "input" : { },
         "content" : "{}",
@@ -172,20 +128,20 @@
       } ],
       "metadata" : {
         "_chat_usage" : {
-          "inputTokens" : 608,
+          "inputTokens" : 683,
           "outputTokens" : 10,
-          "time" : 1.25,
-          "totalTokens" : 618
+          "time" : 0.629,
+          "totalTokens" : 693
         }
       },
-      "timestamp" : "2026-04-22 15:11:07.655"
+      "timestamp" : "2026-04-22 17:42:57.345"
     }, {
-      "id" : "96f993f2-ed68-4bac-9e1b-23732bf49620",
+      "id" : "c0b4b56d-b444-497a-ac70-48aef8a45391",
       "name" : "Assistant",
       "role" : "TOOL",
       "content" : [ {
         "type" : "tool_result",
-        "id" : "call_HgMgbZU5r3FgWS9iQrFghzgD",
+        "id" : "call_MobkLrYiKxZmzfu1GXVD8us6",
         "name" : "mock_lookup",
         "output" : [ {
           "type" : "text",
@@ -194,142 +150,45 @@
         "metadata" : { }
       } ],
       "metadata" : { },
-      "timestamp" : "2026-04-22 15:11:07.656"
+      "timestamp" : "2026-04-22 17:42:57.346"
     } ],
-    "9edff196-bb6f-4e76-ae8f-be02c7ce46fb" : [ {
-      "id" : "chatcmpl-DXM1xK18vQ6Z0nHou7FT7HQShuGBk",
+    "1ca3b6ad-0e79-4a28-a016-bd3d87045277" : [ {
+      "id" : "chatcmpl-DXOOXMb9Cn8bwn5jRw0v7lfDTchSZ",
       "name" : "Assistant",
       "role" : "ASSISTANT",
       "content" : [ {
         "type" : "tool_use",
-        "id" : "call_thIicshPKWNPkfjDTqS91tj4",
-        "name" : "mock_lookup",
+        "id" : "call_UZx2XtNZex2AzKxGDk3v80Lq",
+        "name" : "mock_search",
         "input" : { },
         "content" : "{}",
         "metadata" : { }
       } ],
       "metadata" : {
         "_chat_usage" : {
-          "inputTokens" : 1081,
+          "inputTokens" : 223,
           "outputTokens" : 10,
-          "time" : 0.637,
-          "totalTokens" : 1091
+          "time" : 0.721,
+          "totalTokens" : 233
         }
       },
-      "timestamp" : "2026-04-22 15:11:21.937"
+      "timestamp" : "2026-04-22 17:42:49.674"
     }, {
-      "id" : "9242cbd7-144e-4f30-8c96-5e94e503c9a0",
+      "id" : "dcf6a191-68a7-4bdb-9ff0-1fef893c8035",
       "name" : "Assistant",
       "role" : "TOOL",
       "content" : [ {
         "type" : "tool_result",
-        "id" : "call_thIicshPKWNPkfjDTqS91tj4",
-        "name" : "mock_lookup",
+        "id" : "call_UZx2XtNZex2AzKxGDk3v80Lq",
+        "name" : "mock_search",
         "output" : [ {
           "type" : "text",
-          "text" : "\"Definition of 'null': A concept widely used in computer science. Key properties: composability, referential transparency, type safety. Related terms: monad, functor, applicative.\""
+          "text" : "\"Search results for 'null': Found 3 relevant articles. Article 1: Introduction to the topic with key concepts explained. Article 2: Advanced techniques and best practices for implementation. Article 3: Case studies showing real-world applications and outcomes.\""
         } ],
         "metadata" : { }
       } ],
       "metadata" : { },
-      "timestamp" : "2026-04-22 15:11:21.937"
-    } ],
-    "7c9b7cdb-b09f-462e-af74-2fc9f8369866" : [ {
-      "id" : "chatcmpl-DXM1WlvNcJpcq5XAXnGLt6YKC5X0r",
-      "name" : "Assistant",
-      "role" : "ASSISTANT",
-      "content" : [ {
-        "type" : "tool_use",
-        "id" : "call_27aVDNptLeS8KVK8831vWKJr",
-        "name" : "mock_lookup",
-        "input" : { },
-        "content" : "{}",
-        "metadata" : { }
-      } ],
-      "metadata" : {
-        "_chat_usage" : {
-          "inputTokens" : 527,
-          "outputTokens" : 10,
-          "time" : 0.764,
-          "totalTokens" : 537
-        }
-      },
-      "timestamp" : "2026-04-22 15:10:55.390"
-    }, {
-      "id" : "ba25f7c5-77f5-4657-ae21-7dca84f88ab5",
-      "name" : "Assistant",
-      "role" : "TOOL",
-      "content" : [ {
-        "type" : "tool_result",
-        "id" : "call_27aVDNptLeS8KVK8831vWKJr",
-        "name" : "mock_lookup",
-        "output" : [ {
-          "type" : "text",
-          "text" : "\"Definition of 'null': A concept widely used in computer science. Key properties: composability, referential transparency, type safety. Related terms: monad, functor, applicative.\""
-        } ],
-        "metadata" : { }
-      } ],
-      "metadata" : { },
-      "timestamp" : "2026-04-22 15:10:55.391"
-    } ],
-    "917a8951-3a1f-47a9-807a-879888d83ce2" : [ {
-      "id" : "a59f579e-94c6-4839-a967-f2c0f219bf31",
-      "name" : "assistant",
-      "role" : "ASSISTANT",
-      "content" : [ {
-        "type" : "text",
-        "text" : "Definition of 'null': Used in computer science, relates to monad, functor, applicative.<!-- CONTEXT_OFFLOAD: uuid=7c9b7cdb-b09f-462e-af74-2fc9f8369866 -->"
-      } ],
-      "metadata" : {
-        "_chat_usage" : {
-          "inputTokens" : 607,
-          "outputTokens" : 21,
-          "time" : 3.18,
-          "totalTokens" : 628
-        },
-        "_compress_meta" : {
-          "offloaduuid" : "7c9b7cdb-b09f-462e-af74-2fc9f8369866",
-          "compressed_current_round" : true
-        }
-      },
-      "timestamp" : "2026-04-22 15:10:58.572"
-    }, {
-      "id" : "chatcmpl-DXM1aj02VYLzXKhR3RDucRYdkJctc",
-      "name" : "Assistant",
-      "role" : "ASSISTANT",
-      "content" : [ {
-        "type" : "tool_use",
-        "id" : "call_NyTCX031mKtw4QRjiRy0i78H",
-        "name" : "mock_lookup",
-        "input" : { },
-        "content" : "{}",
-        "metadata" : { }
-      } ],
-      "metadata" : {
-        "_chat_usage" : {
-          "inputTokens" : 586,
-          "outputTokens" : 10,
-          "time" : 2.13,
-          "totalTokens" : 596
-        }
-      },
-      "timestamp" : "2026-04-22 15:11:00.704"
-    }, {
-      "id" : "5e4a7bef-370e-4e1d-b261-80602ab3e712",
-      "name" : "Assistant",
-      "role" : "TOOL",
-      "content" : [ {
-        "type" : "tool_result",
-        "id" : "call_NyTCX031mKtw4QRjiRy0i78H",
-        "name" : "mock_lookup",
-        "output" : [ {
-          "type" : "text",
-          "text" : "\"Definition of 'null': A concept widely used in computer science. Key properties: composability, referential transparency, type safety. Related terms: monad, functor, applicative.\""
-        } ],
-        "metadata" : { }
-      } ],
-      "metadata" : { },
-      "timestamp" : "2026-04-22 15:11:00.705"
+      "timestamp" : "2026-04-22 17:42:49.676"
     } ]
   }
 }

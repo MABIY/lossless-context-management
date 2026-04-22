@@ -1,6 +1,6 @@
 {
-  "id" : "0e61a96d-b264-460b-8a22-0933498727c5",
+  "id" : "d93aa7b3-793a-42b6-9061-1e3278eaf8f8",
   "name" : "Assistant",
-  "description" : "Agent(0e61a96d-b264-460b-8a22-0933498727c5) Assistant",
+  "description" : "Agent(d93aa7b3-793a-42b6-9061-1e3278eaf8f8) Assistant",
   "systemPrompt" : "你是一个有帮助的助手。请用中文回答。"
 }

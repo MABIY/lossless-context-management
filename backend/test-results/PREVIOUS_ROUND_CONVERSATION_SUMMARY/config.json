@@ -1,9 +1,10 @@
 {
-  "largePayloadThreshold" : 99999,
-  "lastKeep" : 2,
-  "maxToken" : 2048,
+  "largePayloadThreshold" : 9999999,
+  "lastKeep" : 4,
+  "maxToken" : 9999999,
+  "minCompressionTokenThreshold" : 50,
   "minConsecutiveToolMessages" : 100,
-  "msgThreshold" : 6,
+  "msgThreshold" : 12,
   "strategyName" : "PREVIOUS_ROUND_CONVERSATION_SUMMARY",
-  "tokenRatio" : 0.2
+  "tokenRatio" : 0.95
 }

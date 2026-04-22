@@ -11,10 +11,8 @@ import io.agentscope.core.message.MsgRole;
 import io.agentscope.core.model.Model;
 import io.agentscope.core.session.JsonSession;
 import io.agentscope.core.tool.Toolkit;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.context.ActiveProfiles;
-import org.junit.jupiter.api.io.TempDir;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
@@ -26,6 +24,15 @@ import java.util.TreeMap;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+/**
+ * 6 种压缩策略测试 — 每种只触发一次，避免二次压缩。
+ *
+ * 关键设计：
+ * - tokenRatio=0.95 + maxToken=9999999 → 禁用 token 阈值门控
+ * - largePayloadThreshold=9999999 → 防止 context_reload 大 JSON 触发策略 2/3
+ * - minCompressionTokenThreshold=999999 → 防止策略 4
+ * - 只保留目标策略的阈值参数可触发
+ */
 @SpringBootTest
 @ActiveProfiles("local")
 class StrategyCompressionTest {
@@ -33,21 +40,10 @@ class StrategyCompressionTest {
     @Autowired
     private Model chatModel;
 
-    private static Path testResultsDir;
-
-    @BeforeAll
-    static void setup(@TempDir Path tempDir) {
-        testResultsDir = tempDir.resolve("strategy-results");
-    }
-
     private Path getOutputDir(String strategyName) throws Exception {
         Path dir = Path.of("test-results").resolve(strategyName);
         Files.createDirectories(dir);
         return dir;
-    }
-
-    private JsonSession createJsonSession(Path dir) {
-        return new JsonSession(dir);
     }
 
     private void saveConfig(Path dir, AutoContextConfig config, String strategyName) throws Exception {
@@ -60,12 +56,10 @@ class StrategyCompressionTest {
         configMap.put("maxToken", config.getMaxToken());
         configMap.put("largePayloadThreshold", config.getLargePayloadThreshold());
         configMap.put("minConsecutiveToolMessages", config.getMinConsecutiveToolMessages());
+        configMap.put("minCompressionTokenThreshold", config.getMinCompressionTokenThreshold());
         mapper.writerWithDefaultPrettyPrinter().writeValue(dir.resolve("config.json").toFile(), configMap);
     }
 
-    /**
-     * 构建 agent + memory 对，返回 [agent, memory] 以便后续手动触发压缩
-     */
     private Object[] buildAgentWithMemory(AutoContextConfig config, boolean registerTools, String systemPrompt) {
         AutoContextMemory memory = new AutoContextMemory(config, chatModel);
         Toolkit toolkit = new Toolkit();
@@ -102,7 +96,8 @@ class StrategyCompressionTest {
     }
 
     // ========== Strategy 1: TOOL_INVOCATION_COMPRESS ==========
-    // 连续 tool 消息 >= minConsecutiveToolMessages(3)，在 lastKeep 保护区之前
+    // 连续 tool 消息 >= minConsecutiveToolMessages(3) 时触发
+    // 防二次：largePayloadThreshold=9999999 防止 context_reload 大 JSON 触发策略 2/3
 
     @Test
     void testStrategy1_ToolInvocationCompress() throws Exception {
@@ -111,11 +106,12 @@ class StrategyCompressionTest {
 
         AutoContextConfig config = AutoContextConfig.builder()
                 .msgThreshold(8)
-                .lastKeep(2)
-                .tokenRatio(0.2)
-                .maxToken(4096)
-                .minConsecutiveToolMessages(3)
-                .largePayloadThreshold(99999)
+                .lastKeep(4)
+                .tokenRatio(0.95)
+                .maxToken(9999999)
+                .minConsecutiveToolMessages(1)     // consecutiveCount > 1 即 >= 2 条连续 tool 消息
+                .largePayloadThreshold(9999999)    // 防止 context_reload 触发策略 2/3
+                .minCompressionTokenThreshold(50)  // 策略 1 内部也检查此阈值，需足够低
                 .build();
 
         ReActAgent agent = buildAgent(config, true);
@@ -133,15 +129,15 @@ class StrategyCompressionTest {
             sendUserMessage(agent, msg);
         }
 
-        JsonSession jsonSession = createJsonSession(dir);
+        JsonSession jsonSession = new JsonSession(dir);
         agent.saveTo(jsonSession, strategyName);
         saveConfig(dir, config, strategyName);
-
         assertTrue(Files.exists(dir.resolve("config.json")));
     }
 
     // ========== Strategy 2: LARGE_MESSAGE_OFFLOAD_WITH_PROTECTION ==========
-    // 消息 > largePayloadThreshold，在 lastKeep 保护区之前，大消息被 offload
+    // 消息 > largePayloadThreshold，在 lastKeep 保护区之前，被 offload
+    // 防二次：offload 后消息变小（preview），不再 > largePayloadThreshold
 
     @Test
     void testStrategy2_LargeMessageOffloadWithProtection() throws Exception {
@@ -150,16 +146,16 @@ class StrategyCompressionTest {
 
         AutoContextConfig config = AutoContextConfig.builder()
                 .msgThreshold(6)
-                .lastKeep(4)
-                .tokenRatio(0.3)
-                .maxToken(4096)
-                .largePayloadThreshold(500)
+                .lastKeep(4)                     // 保护最新 4 条消息
+                .tokenRatio(0.95)
+                .maxToken(9999999)
+                .largePayloadThreshold(500)      // 策略 2 目标阈值
                 .minConsecutiveToolMessages(100)
+                .minCompressionTokenThreshold(999999)
                 .build();
 
         ReActAgent agent = buildAgent(config, false);
 
-        // 3 条要求写长文 + 3 条短消息，lastKeep=4 保护最新 4 条
         String[] messages = {
                 "请详细写一篇关于计算机发展史的文章，从1940年代到现在，涵盖每个十年、重要发明、关键人物，以及硬件和软件的演变，至少800字。",
                 "请写一篇关于互联网发展史的长文，从ARPANET到现代互联网，涵盖协议、浏览器、搜索引擎、社交媒体和移动互联网革命，至少800字。",
@@ -173,29 +169,29 @@ class StrategyCompressionTest {
             sendUserMessage(agent, msg);
         }
 
-        JsonSession jsonSession = createJsonSession(dir);
+        JsonSession jsonSession = new JsonSession(dir);
         agent.saveTo(jsonSession, strategyName);
         saveConfig(dir, config, strategyName);
-
         assertTrue(Files.exists(dir.resolve("config.json")));
     }
 
     // ========== Strategy 3: LARGE_MESSAGE_OFFLOAD (无保护) ==========
-    // 消息 > largePayloadThreshold，lastKeep 足够大使策略2跳过，策略3无保护直接触发
+    // lastKeep 足够大使策略 2 跳过 → 策略 3 无保护直接 offload
+    // 防二次：同策略 2，offload 后消息变小
 
     @Test
     void testStrategy3_LargeMessageOffloadNoProtection() throws Exception {
         String strategyName = "LARGE_MESSAGE_OFFLOAD";
         Path dir = getOutputDir(strategyName);
 
-        // lastKeep=10: 所有消息都在保护区 → 策略2跳过 → 策略3触发
         AutoContextConfig config = AutoContextConfig.builder()
                 .msgThreshold(6)
-                .lastKeep(10)
-                .tokenRatio(0.3)
-                .maxToken(4096)
-                .largePayloadThreshold(200)
+                .lastKeep(10)                    // 所有消息在保护区 → 策略 2 跳过
+                .tokenRatio(0.95)
+                .maxToken(9999999)
+                .largePayloadThreshold(200)      // 策略 3 目标阈值
                 .minConsecutiveToolMessages(100)
+                .minCompressionTokenThreshold(999999)
                 .build();
 
         ReActAgent agent = buildAgent(config, false);
@@ -213,17 +209,16 @@ class StrategyCompressionTest {
             sendUserMessage(agent, msg);
         }
 
-        JsonSession jsonSession = createJsonSession(dir);
+        JsonSession jsonSession = new JsonSession(dir);
         agent.saveTo(jsonSession, strategyName);
         saveConfig(dir, config, strategyName);
-
         assertTrue(Files.exists(dir.resolve("config.json")));
     }
 
     // ========== Strategy 4: PREVIOUS_ROUND_CONVERSATION_SUMMARY ==========
-    // 无工具、无大消息 → 策略1-3全部跳过 → 策略4 摘要历史对话
-    // 注意：sequential agent.call() 模式下此策略难以自动触发，
-    // 手动调用 compressIfNeeded() 确保产生压缩数据
+    // 使用工具但禁用策略 1（minConsecutiveToolMessages=100），使工具消息保留
+    // 策略 4 会找到 USER → (tool_use → tool_result) → ASSISTANT 的非相邻对
+    // 防二次：3 轮 12 条消息，msgThreshold=12 → 只触发一次，压缩后 10 < 12
 
     @Test
     void testStrategy4_PreviousRoundConversationSummary() throws Exception {
@@ -231,49 +226,44 @@ class StrategyCompressionTest {
         Path dir = getOutputDir(strategyName);
 
         AutoContextConfig config = AutoContextConfig.builder()
-                .msgThreshold(6)
-                .lastKeep(2)
-                .tokenRatio(0.2)
-                .maxToken(2048)
-                .largePayloadThreshold(99999)
-                .minConsecutiveToolMessages(100)
-                .minCompressionTokenThreshold(200)
+                .msgThreshold(12)                   // 3 轮 12 条消息刚好触发
+                .lastKeep(4)                       // 保护最新 4 条消息（第 3 轮）
+                .tokenRatio(0.95)
+                .maxToken(9999999)
+                .largePayloadThreshold(9999999)    // 不触发策略 2/3
+                .minConsecutiveToolMessages(100)    // 不触发策略 1
+                .minCompressionTokenThreshold(50)   // 策略 4 目标阈值
                 .build();
 
-        Object[] pair4 = buildAgentWithMemory(config, false,
-                "你是一个有帮助的助手。请用中文回答，每次回答至少写150字，内容要详尽。");
-        ReActAgent agent = (ReActAgent) pair4[0];
-        AutoContextMemory memory4 = (AutoContextMemory) pair4[1];
+        // 使用工具，但策略 1 被禁用 → 工具消息保留 → 策略 4 能找到非相邻 user-assistant 对
+        Object[] pair = buildAgentWithMemory(config, true,
+                "你是一个有帮助的助手。请用中文回答。");
+        ReActAgent agent = (ReActAgent) pair[0];
+        AutoContextMemory memory = (AutoContextMemory) pair[1];
 
         String[] messages = {
-                "请详细介绍Java编程语言的历史、特点和主要应用领域。",
-                "请详细介绍Python编程语言，包括它的设计哲学、语法特点和主要用途。",
-                "请详细介绍JavaScript的发展历史，它在Web开发中的作用，以及前端框架的演进。",
-                "请详细介绍Go语言的设计目标、并发模型和适用场景。",
-                "请详细介绍Rust语言的内存安全机制、所有权系统和性能特点。",
-                "请详细介绍C++的发展历程、标准演进和它在系统编程中的地位。",
-                "请详细介绍Swift语言，包括它如何取代Objective-C以及主要特性。",
-                "请详细介绍Kotlin语言，包括它与Java的关系和在Android开发中的应用。",
-                "请详细介绍TypeScript相比JavaScript的优势和主要特性。",
-                "请详细介绍Scala语言，包括它的函数式编程特性和在大数据领域的应用。"
+                "请帮我搜索一下关于机器学习基础的信息",
+                "帮我计算一下 234 乘以 567 等于多少",
+                "帮我查一下递归的定义"
         };
 
         for (String msg : messages) {
             sendUserMessage(agent, msg);
         }
 
-        // 手动触发压缩：确保产生压缩数据
-        memory4.compressIfNeeded();
+        // 手动触发：3 轮 12 条消息 >= 12 阈值，策略 4 摘要第 1 轮
+        // 压缩后 10 条 < 12 → 不会再次触发
+        memory.compressIfNeeded();
 
-        JsonSession jsonSession = createJsonSession(dir);
+        JsonSession jsonSession = new JsonSession(dir);
         agent.saveTo(jsonSession, strategyName);
         saveConfig(dir, config, strategyName);
-
         assertTrue(Files.exists(dir.resolve("config.json")));
     }
 
     // ========== Strategy 5: CURRENT_ROUND_LARGE_MESSAGE_SUMMARY ==========
-    // 当前轮次中有大消息（> largePayloadThreshold）但不是最后一条 → 策略5 触发
+    // 当前轮次中有大消息（> largePayloadThreshold）但不是最后一条 → 策略 5 触发
+    // 防二次：大消息被摘要后变小，不再 > largePayloadThreshold
 
     @Test
     void testStrategy5_CurrentRoundLargeMessageSummary() throws Exception {
@@ -281,45 +271,46 @@ class StrategyCompressionTest {
         Path dir = getOutputDir(strategyName);
 
         AutoContextConfig config = AutoContextConfig.builder()
-                .msgThreshold(4)
+                .msgThreshold(6)
                 .lastKeep(2)
-                .tokenRatio(0.3)
-                .maxToken(4096)
-                .largePayloadThreshold(300)
+                .tokenRatio(0.95)
+                .maxToken(9999999)
+                .largePayloadThreshold(300)      // 策略 5 目标阈值
                 .minConsecutiveToolMessages(100)
+                .minCompressionTokenThreshold(999999)
                 .build();
 
-        ReActAgent agent = buildAgent(config, false);
+        Object[] pair = buildAgentWithMemory(config, false,
+                "你是一个有帮助的助手。请用中文回答。");
+        ReActAgent agent = (ReActAgent) pair[0];
+        AutoContextMemory memory = (AutoContextMemory) pair[1];
 
-        // 3 条短消息 + 1 条要求长回复 + 1 条短消息
-        // 当前轮有大消息但不是最后一条 → 策略5 触发
+        // 前 2 轮：短回答（不触发 largePayloadThreshold）
+        // 第 3 轮：长回答（> 300 chars）→ 策略 5 在手动 compressIfNeeded() 时触发
         String[] messages = {
                 "你好，请问你是谁？",
                 "你能做什么？",
-                "简单介绍一下人工智能。",
-                "请详细分析人工智能的各个分支，包括机器学习、深度学习、自然语言处理、计算机视觉、强化学习，以及在医疗、金融、交通等领域的应用，至少800字。",
-                "谢谢你的介绍。"
+                "请详细分析人工智能的各个分支，包括机器学习、深度学习、自然语言处理、" +
+                        "计算机视觉、强化学习，以及在医疗、金融、交通等领域的应用，至少800字。"
         };
 
         for (String msg : messages) {
             sendUserMessage(agent, msg);
         }
 
-        JsonSession jsonSession = createJsonSession(dir);
+        // 手动触发：此时最后一条是 ASSISTANT（长回答），策略 5 可以检测到
+        memory.compressIfNeeded();
+
+        JsonSession jsonSession = new JsonSession(dir);
         agent.saveTo(jsonSession, strategyName);
         saveConfig(dir, config, strategyName);
-
         assertTrue(Files.exists(dir.resolve("config.json")));
     }
 
     // ========== Strategy 6: CURRENT_ROUND_MESSAGE_COMPRESS ==========
-    // 无工具、无大消息、前5策略全部跳过 → 策略6 压缩当前轮
-    //
-    // 关键问题：compressIfNeeded() 在 PreReasoning 钩子中调用（LLM调用前），
-    // 此时最新 USER 消息总是最后一条 → userIndex == size-1 → 策略6直接跳过。
-    //
-    // 解决方案：发送完所有消息后，手动调用 memory.compressIfNeeded()，
-    // 此时 working memory 最后一条是 ASSISTANT 回复，USER 不在末尾，策略6可以检测到。
+    // 无工具、无大消息、前 5 策略全部跳过 → 策略 6 压缩当前轮
+    // compressIfNeeded() 在 PreReasoning 时最后一条总是 USER → userIndex==size-1 → 跳过
+    // 解决：发送完所有消息后手动调用 memory.compressIfNeeded()
 
     @Test
     void testStrategy6_CurrentRoundMessageCompress() throws Exception {
@@ -329,20 +320,18 @@ class StrategyCompressionTest {
         AutoContextConfig config = AutoContextConfig.builder()
                 .msgThreshold(6)
                 .lastKeep(2)
-                .tokenRatio(0.2)
-                .maxToken(2048)
-                .largePayloadThreshold(99999)
-                .minConsecutiveToolMessages(100)
-                .minCompressionTokenThreshold(200)
+                .tokenRatio(0.95)
+                .maxToken(9999999)
+                .largePayloadThreshold(9999999)    // 不触发策略 2/3/5
+                .minConsecutiveToolMessages(100)    // 不触发策略 1
+                .minCompressionTokenThreshold(999999) // 不触发策略 4
                 .build();
 
-        // 使用鼓励详细回答的系统提示
         Object[] pair = buildAgentWithMemory(config, false,
                 "你是一个有帮助的助手。请用中文回答，每次回答至少写100字，内容要详尽。");
         ReActAgent agent = (ReActAgent) pair[0];
         AutoContextMemory memory = (AutoContextMemory) pair[1];
 
-        // 10 条短消息 → 前5策略全部跳过 → 策略6 压缩当前轮
         String[] messages = {
                 "请介绍一下什么是云计算，它的三种服务模式分别是什么？",
                 "请解释一下什么是微服务架构，它和单体架构有什么区别？",
@@ -360,14 +349,12 @@ class StrategyCompressionTest {
             sendUserMessage(agent, msg);
         }
 
-        // 手动触发压缩：此时最后一条是 ASSISTANT 回复，不是 USER
-        // 策略6 可以看到 last USER 之后的消息
+        // 手动触发：此时最后一条是 ASSISTANT，不是 USER → 策略 6 可以检测到
         memory.compressIfNeeded();
 
-        JsonSession jsonSession = createJsonSession(dir);
+        JsonSession jsonSession = new JsonSession(dir);
         agent.saveTo(jsonSession, strategyName);
         saveConfig(dir, config, strategyName);
-
         assertTrue(Files.exists(dir.resolve("config.json")));
     }
 }

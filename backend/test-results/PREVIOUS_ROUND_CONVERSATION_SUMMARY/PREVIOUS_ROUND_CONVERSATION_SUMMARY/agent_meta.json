@@ -1,6 +1,6 @@
 {
-  "id" : "f9d18ffd-a730-491f-a7d3-46c956a1fe91",
+  "id" : "6f92f6c0-5d0e-4e34-ae5b-ff972539e925",
   "name" : "Assistant",
-  "description" : "Agent(f9d18ffd-a730-491f-a7d3-46c956a1fe91) Assistant",
-  "systemPrompt" : "你是一个有帮助的助手。请用中文回答，每次回答至少写150字，内容要详尽。"
+  "description" : "Agent(6f92f6c0-5d0e-4e34-ae5b-ff972539e925) Assistant",
+  "systemPrompt" : "你是一个有帮助的助手。请用中文回答。"
 }
