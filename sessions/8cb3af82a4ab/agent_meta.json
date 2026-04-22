@@ -1,6 +1,0 @@
-{
-  "id" : "15bcebf7-4e94-42b6-b806-3b9b44d00e6e",
-  "name" : "Assistant",
-  "description" : "Agent(15bcebf7-4e94-42b6-b806-3b9b44d00e6e) Assistant",
-  "systemPrompt" : "You are a helpful assistant. Be concise in your responses."
-}
