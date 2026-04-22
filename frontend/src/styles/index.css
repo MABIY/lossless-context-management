@@ -219,13 +219,45 @@ body {
 /* ===== Context Panel ===== */
 
 .context-panel {
-  height: 300px;
-  min-height: 200px;
+  height: 400px;
+  min-height: 150px;
   border-top: 1px solid var(--border);
   background: var(--surface);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  position: relative;
+}
+
+.resize-handle {
+  height: 6px;
+  cursor: ns-resize;
+  background: transparent;
+  position: relative;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.resize-handle:hover,
+.resize-handle:active {
+  background: var(--primary);
+  opacity: 0.3;
+}
+
+.resize-handle::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 40px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--border);
+}
+
+.resize-handle:hover::after {
+  background: var(--primary);
 }
 
 .context-header {
@@ -243,9 +275,11 @@ body {
   flex: 1;
 }
 
-.context-panel > *:not(.context-header) {
+.context-body {
   overflow-y: auto;
   padding: 12px;
+  flex: 1;
+  min-height: 0;
 }
 
 .memory-compare {
@@ -254,12 +288,37 @@ body {
   gap: 12px;
 }
 
+.memory-list {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.memory-list.working {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+}
+
+.memory-list.original {
+  background: #fefce8;
+  border-color: #fde68a;
+}
+
 .memory-list h4 {
   font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-weight: 700;
   margin-bottom: 8px;
   text-transform: uppercase;
+}
+
+.memory-list.working h4 {
+  color: #1d4ed8;
+}
+
+.memory-list.original h4 {
+  color: #a16207;
 }
 
 .memory-item {
@@ -299,22 +358,25 @@ body {
 /* ===== Compression Events ===== */
 
 .compression-events {
-  margin-top: 12px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
 }
 
 .compression-events h4 {
   font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-weight: 700;
+  color: var(--text);
   margin-bottom: 8px;
   text-transform: uppercase;
 }
 
 .compression-event {
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
   border-radius: var(--radius);
-  padding: 8px 12px;
+  padding: 10px 14px;
   margin-bottom: 6px;
 }
 
@@ -351,26 +413,28 @@ body {
 /* ===== Offload Section ===== */
 
 .offload-section {
-  margin-top: 12px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
 }
 
 .offload-section h4 {
   font-size: 12px;
-  font-weight: 600;
-  color: var(--text-secondary);
+  font-weight: 700;
+  color: var(--text);
   margin-bottom: 8px;
   text-transform: uppercase;
 }
 
 .offload-group {
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .offload-toggle {
-  background: none;
-  border: 1px solid var(--border);
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
   border-radius: 4px;
-  padding: 4px 8px;
+  padding: 6px 10px;
   font-size: 12px;
   font-family: monospace;
   cursor: pointer;
@@ -381,7 +445,7 @@ body {
 }
 
 .offload-toggle:hover {
-  background: var(--bg);
+  background: #dcfce7;
 }
 
 .offload-count {
@@ -392,8 +456,10 @@ body {
 
 .offload-messages {
   margin-top: 4px;
-  padding-left: 12px;
-  border-left: 2px solid var(--border);
+  padding: 8px 0 8px 12px;
+  border-left: 3px solid #86efac;
+  background: #f0fdf4;
+  border-radius: 0 4px 4px 0;
 }
 
 /* ===== Buttons ===== */

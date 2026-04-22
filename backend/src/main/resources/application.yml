@@ -14,9 +14,10 @@ agentscope:
     model-name: gpt-4o
     base-url:                 # optional, custom base-url
   memory:
-    msg-threshold: 10         # low threshold for POC demo
-    last-keep: 4
-    token-ratio: 0.3
+    msg-threshold: 2         # low threshold for POC demo
+    large-payload-threshold: 500
+    last-keep: 1
+    token-ratio: 0.95
     max-token: 4096
   session:
     dir: ./sessions           # JSON file storage directory

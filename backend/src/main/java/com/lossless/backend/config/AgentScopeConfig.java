@@ -32,6 +32,7 @@ public class AgentScopeConfig {
         private int lastKeep = 4;
         private double tokenRatio = 0.3;
         private long maxToken = 4096;
+        private long largePayloadThreshold = 500;
     }
 
     @Data
@@ -67,6 +68,7 @@ public class AgentScopeConfig {
                 .lastKeep(memory.getLastKeep())
                 .tokenRatio(memory.getTokenRatio())
                 .maxToken(memory.getMaxToken())
+                .largePayloadThreshold(memory.largePayloadThreshold)
                 .build();
     }
 }
